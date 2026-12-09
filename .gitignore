@@ -12,3 +12,4 @@ Thumbs.db
 
 # 保留目录
 !data/.gitkeep
+tools/_*.py

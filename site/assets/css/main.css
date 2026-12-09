@@ -851,7 +851,6 @@ select.mini {
 
 /* ---------- 响应式 ---------- */
 @media (max-width: 980px) {
-  .join-grid { grid-template-columns: 1fr; }
   .hero__grid { grid-template-columns: 1fr; gap: 28px; }
   .hero__card { display: none; }
   .stance__head { grid-template-columns: 1fr; }
@@ -948,4 +947,9 @@ details.frame[open] summary::after { content: "−"; }
   .nav, .boot, .menu, .progress, .scroll-cue, .hero__bar { display: none; }
   body { background: #fff; color: #000; }
   [data-reveal] { opacity: 1 !important; transform: none !important; }
+}
+
+/* 报名页窄屏单列（置于末尾以保证覆盖基础规则） */
+@media (max-width: 980px) {
+  .join-grid { grid-template-columns: minmax(0, 1fr); }
 }

@@ -7,6 +7,10 @@
   const $$ = (s, r) => Array.from((r || document).querySelectorAll(s));
   const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
   const isMobile = matchMedia("(max-width: 760px)").matches;
+  // 纯静态托管（无后端）时不打 API，避免控制台 404
+  const STATIC_HOST = location.protocol === "file:" ||
+    /(^|\.)(github\.io|pages\.dev|netlify\.app|vercel\.app)$/.test(location.hostname);
+  window.RP_STATIC = STATIC_HOST;
 
   /* ------------------------------------------------------------------ */
   /* 品牌注入                                                            */
@@ -540,7 +544,7 @@
   /* ------------------------------------------------------------------ */
   async function loadOps() {
     const box = $("[data-ops]");
-    if (!box) return;
+    if (!box || STATIC_HOST) return;
     try {
       const r = await fetch("api/site", { headers: { Accept: "application/json" } });
       if (!r.ok) return;

@@ -111,6 +111,13 @@
     btn.innerHTML = "提交中…";
     say("");
 
+    // 纯静态托管：直接生成报名卡，不去打不存在的接口
+    if (window.RP_STATIC) {
+      if (window.Sfx) Sfx.play("ui-confirm", 0.5);
+      done(null, true, d);
+      return;
+    }
+
     try {
       const r = await fetch("api/applications", {
         method: "POST",
