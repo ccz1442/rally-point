@@ -54,9 +54,10 @@
   /* 音效                                                                */
   /* ------------------------------------------------------------------ */
   const Sfx = {
-    ctx: null, master: null, buffers: {}, muted: false, ambient: null, ready: false,
-    names: ["ui-click", "ui-confirm", "ui-warn", "radio-static", "ambient-drone",
-            "explosion-far", "sweep", "type-tick", "metal-clank"],
+    ctx: null, master: null, buffers: {}, muted: false, ambient: null,
+    ready: false, loading: null, failed: [],
+    names: ["ui-click", "ui-confirm", "ui-warn", "radio-static",
+            "explosion-far", "sweep", "type-tick", "metal-clank", "ambient-drone"],
     init() {
       if (this.ctx) return;
       const AC = window.AudioContext || window.webkitAudioContext;
@@ -66,18 +67,39 @@
       this.master.gain.value = 0.55;
       this.master.connect(this.ctx.destination);
     },
-    async load() {
+    async loadOne(name) {
+      const ctrl = new AbortController();
+      const timer = setTimeout(() => ctrl.abort(), 12000);
+      try {
+        const r = await fetch("assets/audio/" + name + ".mp3", { signal: ctrl.signal });
+        if (!r.ok) throw new Error("HTTP " + r.status);
+        const ab = await r.arrayBuffer();
+        this.buffers[name] = await this.ctx.decodeAudioData(ab);
+      } catch (e) {
+        this.failed.push(name);
+      } finally {
+        clearTimeout(timer);
+      }
+    },
+    /* 页面一打开就预取（此时 AudioContext 是 suspended，不响也不违规），
+       等用户第一次点屏幕再 resume，省掉点击后的等待 */
+    load() {
       this.init();
-      if (!this.ctx || this.ready) return;
-      const base = "assets/audio/";
-      await Promise.all(this.names.map(async (n) => {
-        try {
-          const r = await fetch(base + n + ".mp3");
-          const ab = await r.arrayBuffer();
-          this.buffers[n] = await this.ctx.decodeAudioData(ab);
-        } catch (e) { /* 缺一个音效不影响页面 */ }
-      }));
-      this.ready = true;
+      if (!this.ctx) return Promise.resolve();
+      if (this.ready) return Promise.resolve();
+      if (this.loading) return this.loading;
+      this.loading = (async () => {
+        const fx = this.names.filter((n) => n !== "ambient-drone");
+        await Promise.all(fx.map((n) => this.loadOne(n)));
+        // 环境音最大，放最后
+        if (!this.buffers["ambient-drone"] && !this.failed.includes("ambient-drone")) {
+          await this.loadOne("ambient-drone");
+        }
+        this.ready = this.names.every((n) => this.buffers[n] || this.failed.includes(n));
+        this.loading = null;
+        if (!this.muted) this.startAmbient();
+      })();
+      return this.loading;
     },
     play(name, vol, rate) {
       if (this.muted || !this.ctx || !this.buffers[name]) return;
@@ -110,11 +132,20 @@
       } catch (e) {}
       this.ambient = null;
     },
-    toggle() {
-      this.muted = !this.muted;
-      if (this.muted) this.stopAmbient();
-      else { this.resume(); this.startAmbient(); this.play("ui-confirm", 0.4); }
-      return this.muted;
+    async enable() {
+      this.muted = false;
+      this.init();
+      this.resume();
+      if (!this.ready) await this.load();
+      if (!this.buffers["ambient-drone"] && !this.failed.includes("ambient-drone")) {
+        await this.loadOne("ambient-drone");
+      }
+      this.startAmbient();
+      this.play("ui-confirm", 0.4);
+    },
+    disable() {
+      this.muted = true;
+      this.stopAmbient();
     },
     resume() {
       if (this.ctx && this.ctx.state === "suspended") this.ctx.resume();
@@ -207,17 +238,22 @@
     const sound = $("#sound");
     if (sound) {
       sound.addEventListener("click", async () => {
-        Sfx.init(); Sfx.resume();
-        if (!Sfx.ready) await Sfx.load();
-        const muted = Sfx.toggle();
-        sound.setAttribute("aria-pressed", String(!muted));
-        sound.classList.toggle("off", muted);
-        sound.title = muted ? "开启音效" : "静音";
-        const on = $("#icoSoundOn"), off = $("#icoSoundOff");
-        if (on) on.style.display = muted ? "none" : "";
-        if (off) off.style.display = muted ? "" : "none";
+        if (Sfx.muted) await Sfx.enable();
+        else Sfx.disable();
+        setSoundUI(Sfx.muted);
       });
     }
+  }
+
+  function setSoundUI(muted) {
+    const sound = $("#sound");
+    if (!sound) return;
+    sound.setAttribute("aria-pressed", String(!muted));
+    sound.classList.toggle("off", muted);
+    sound.title = muted ? "开启音效" : "静音";
+    const on = $("#icoSoundOn"), off = $("#icoSoundOff");
+    if (on) on.style.display = muted ? "none" : "";
+    if (off) off.style.display = muted ? "" : "none";
   }
 
   /* ------------------------------------------------------------------ */
@@ -587,6 +623,14 @@
     field();
     loadOps();
     runBoot();
+    // 预取音效（AudioContext 挂起状态，不违规），首次点击再 resume
+    Sfx.init();
+    Sfx.load();
+    // 已进过站（无启动页）：默认静音，等用户点喇叭
+    if (!document.getElementById("boot")) {
+      Sfx.muted = true;
+      setSoundUI(true);
+    }
     // 揭示在品牌注入后重新扫描一次
     setTimeout(reveals, 0);
   }

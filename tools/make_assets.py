@@ -53,7 +53,7 @@ def fade(x, fin=0.01, fout=0.05):
     if b: x[-b:] *= np.linspace(1, 0, b)
     return x
 
-def write(name, x, peak=0.85):
+def write(name, x, peak=0.85, bitrate="96k"):
     x = norm(fade(np.nan_to_num(x)), peak)
     wav = os.path.join(AUD, name + ".wav")
     mp3 = os.path.join(AUD, name + ".mp3")
@@ -63,9 +63,9 @@ def write(name, x, peak=0.85):
         w.setnchannels(1); w.setsampwidth(2); w.setframerate(SR)
         w.writeframes(pcm.tobytes())
     subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", wav,
-                    "-codec:a", "libmp3lame", "-b:a", "128k", mp3], check=True)
+                    "-codec:a", "libmp3lame", "-b:a", bitrate, mp3], check=True)
     os.remove(wav)
-    print("  %-18s %6.1f KB" % (name + ".mp3", os.path.getsize(mp3) / 1024))
+    print("  %-18s %6.1f KB  %s" % (name + ".mp3", os.path.getsize(mp3) / 1024, bitrate))
 
 def click(dur=0.055, tone=1900, noise=0.6):
     n = int(SR * dur); tt = np.arange(n) / SR
@@ -143,7 +143,7 @@ write("ui-click", click())
 write("ui-confirm", beep([880, 1318.5]))
 write("ui-warn", beep([440, 330], dur=0.14, gap=0.03))
 write("radio-static", static_burst())
-write("ambient-drone", drone(), peak=0.55)
+write("ambient-drone", drone(), peak=0.55, bitrate="56k")
 write("explosion-far", explosion(), peak=0.8)
 write("sweep", sweep(), peak=0.6)
 write("type-tick", type_tick(), peak=0.5)
