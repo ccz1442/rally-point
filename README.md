@@ -3,6 +3,9 @@
 > 《战术小队 SQUAD》战队官网：招新报名 + 队员/行动管理 + 自家工具。
 > 军事文件风，手机优先，带音效与动效。**静态可看，动态可收。**
 
+**公网地址：https://ccz1442.github.io/rally-point/** （GitHub Pages 静态版）
+**本机全功能：http://127.0.0.1:8787** （`node server\server.mjs` 后打开，带报名入库与管理台）
+
 ---
 
 ## 30 秒跑起来
@@ -134,6 +137,7 @@ cloudflared tunnel --url http://127.0.0.1:8787
 node server\server.mjs                  # 起服务
 python tools\shot.py                    # 桌面 + 手机截图 → tools\_shots\
 python tools\e2e.py                     # 报名在线 + 静态降级两条链路
+python tools\verify_public.py           # 公网版：页面/资源/SEO/手机布局/报名降级
 ```
 
 `tools\e2e.py` 需要静态服务在 8799：
@@ -141,6 +145,19 @@ python tools\e2e.py                     # 报名在线 + 静态降级两条链�
 ```powershell
 cd site; python -m http.server 8799 --bind 127.0.0.1
 ```
+
+### 2026-12-09 实测结果
+
+| 项 | 结果 |
+|---|---|
+| 公网首页 / 报名 / 管理 / 计算器 / sitemap / robots / manifest / OG / 音频 | 全部 HTTP 200 |
+| 公网控制台错误、失败请求 | 0 |
+| 手机 390×844 横向溢出 | 0px，报名页单列 354px |
+| 公网报名（静态版） | 正确降级为「报名卡」并可复制 |
+| 本机报名入库 | `POST /api/applications` → 201，后台可见 |
+| 管理台鉴权 | 无令牌 401，错格式 400 |
+| 名册 / 行动 CRUD | 增删改全部通过 |
+| CSV 导出 | 200，带 BOM，Excel 直接打开 |
 
 ---
 
