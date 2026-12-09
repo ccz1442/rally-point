@@ -72,7 +72,7 @@
         </div>
         <h2>${offline ? "报名卡已生成" : "报名已提交"}</h2>
         <p>${offline
-          ? "当前是静态版站点，没有接后端。把下面的报名卡复制下来，直接发给队长或队群。"
+          ? "当前是静态版站点，没有接后端。把下面的报名卡复制下来，发到 " + (B.qqGroup ? `QQ 群 <b style="color:#C9A227">${esc(B.qqGroup)}</b>` : "队长或队群") + "。"
           : "队列已收到。48 小时内会有人通过 QQ 或 Discord 联系你，注意通过好友申请。"}</p>
         ${code ? `<div class="code">编号 ${esc(code)}</div>` : ""}
         <textarea readonly style="width:100%;min-height:170px;background:rgba(232,223,199,.04);border:1px solid rgba(232,223,199,.16);color:#E8DFC7;padding:14px;font-family:var(--mono);font-size:12px;line-height:1.8;margin-bottom:16px">${esc(text)}</textarea>
