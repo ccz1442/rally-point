@@ -21,9 +21,22 @@ try {
   git add -A
   git -c user.name="ccz1442" -c user.email="ccz1442@users.noreply.github.com" commit -m ("deploy: " + (Get-Date -Format "yyyy-MM-dd HH:mm")) | Out-Null
   git remote add origin $repo
-  git push -f origin gh-pages
+
+  $ok = $false
+  for ($i = 1; $i -le 4; $i++) {
+    Write-Host "推送尝试 $i/4 ..."
+    git push -f origin gh-pages
+    if ($LASTEXITCODE -eq 0) { $ok = $true; break }
+    Start-Sleep -Seconds 5
+  }
+  if (-not $ok) {
+    Write-Host ""
+    Write-Host "git push 失败（GitHub 连接被重置/超时）。" -ForegroundColor Yellow
+    Write-Host "改用 API 通道： powershell -ExecutionPolicy Bypass -File tools\deploy-api.ps1" -ForegroundColor Yellow
+    exit 1
+  }
   Write-Host ""
-  Write-Host "已推送。等 30 秒后访问：" -ForegroundColor Green
+  Write-Host "已推送。等 30–60 秒后访问：" -ForegroundColor Green
   Write-Host "  https://ccz1442.github.io/rally-point/" -ForegroundColor Cyan
 } finally {
   Pop-Location

@@ -99,13 +99,12 @@ python tools\make_assets.py
 更新：
 
 ```powershell
-# 把 site\ 复制到一个临时目录，推 gh-pages
-$tmp="$env:TEMP\rp-pages"; Remove-Item $tmp -Recurse -Force -ErrorAction SilentlyContinue
-Copy-Item site $tmp -Recurse
-cd $tmp; git init -b gh-pages; git add -A; git commit -m "deploy"
-git remote add origin https://github.com/ccz1442/rally-point.git
-git push -f origin gh-pages
+powershell -ExecutionPolicy Bypass -File tools\deploy.ps1
+# 如果 GitHub 连接被重置（国内常见），改用 API 通道：
+powershell -ExecutionPolicy Bypass -File tools\deploy-api.ps1
 ```
+
+> 两个脚本都只发布 `site\` 的内容到 `gh-pages`。`deploy.ps1` 走 git，`deploy-api.ps1` 走 GitHub API（需要 `gh auth status` 已登录），后者在 git push 被墙时更稳。
 
 > 静态版没有后端：报名会降级成「报名卡」，管理台登录会失败。要真收报名，用 B 或 C。
 
