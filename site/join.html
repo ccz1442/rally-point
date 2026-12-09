@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>报名加入 · 集结点 RALLY POINT</title>
+<meta name="description" content="填写报名表加入集结点战队。两分钟，48 小时内有人联系。能开麦、每周两次行动、输得起，就来。">
+<meta name="theme-color" content="#14150F">
+<link rel="canonical" href="https://ccz1442.github.io/rally-point/join.html">
+<meta property="og:title" content="报名加入 · 集结点 RALLY POINT">
+<meta property="og:description" content="两分钟填完，48 小时内有人联系。">
+<meta property="og:image" content="assets/img/og.png">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/img/icon-180.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="stylesheet" href="assets/css/main.css">
+<noscript><style>[data-reveal]{opacity:1!important;transform:none!important}</style></noscript>
+</head>
+<body>
+
+<header class="nav scrolled">
+  <div class="nav__in">
+    <a class="brand" href="index.html" aria-label="集结点 首页">
+      <svg viewBox="0 0 64 64" aria-hidden="true">
+        <path d="M32 5 59 32 32 59 5 32Z" fill="none" stroke="currentColor" stroke-width="2"/>
+        <path d="M32 17 47 32 32 47 17 32Z" fill="none" stroke="#C9A227" stroke-width="1.6"/>
+        <circle cx="32" cy="32" r="3.4" fill="#C6402C"/>
+      </svg>
+      <span>集结点<small>RALLY POINT</small></span>
+    </a>
+    <nav class="nav__links" aria-label="主导航">
+      <a href="index.html#stance">立场</a>
+      <a href="index.html#roster">编制</a>
+      <a href="index.html#ops">行动</a>
+      <a href="index.html#recruit">招新</a>
+      <a href="index.html#tools">工具</a>
+    </nav>
+    <div class="nav__actions">
+      <button class="icon-btn" id="sound" aria-pressed="true" title="静音" aria-label="音效开关">
+        <svg id="icoSoundOn" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M16.5 8.5a5 5 0 0 1 0 7"/><path d="M19 6a8 8 0 0 1 0 12"/></svg>
+        <svg id="icoSoundOff" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" style="display:none" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="m17 9 4 6M21 9l-4 6"/></svg>
+      </button>
+      <a class="btn nav__cta" href="index.html">返回首页</a>
+    </div>
+  </div>
+</header>
+
+<main class="page-hero" style="min-height:100svh">
+  <div class="wrap">
+    <div class="eyebrow">RECRUITMENT / 报名</div>
+    <h1>申请加入集结点</h1>
+    <p>两分钟填完。我们会看你写的东西，不只看游戏时长。带 <b style="color:#C6402C">*</b> 的必填。</p>
+
+    <div class="join-grid">
+      <!-- 表单 -->
+      <form class="form" id="joinForm" novalidate>
+        <div id="formMsg"></div>
+
+        <div class="grid-2">
+          <div class="field">
+            <label for="callsign">呼号 / 游戏 ID <b>*</b></label>
+            <input id="callsign" name="callsign" maxlength="24" required autocomplete="nickname" placeholder="例：北风">
+          </div>
+          <div class="field">
+            <label for="qq">QQ 号 <b>*</b></label>
+            <input id="qq" name="qq" inputmode="numeric" maxlength="12" required placeholder="用于联系你" autocomplete="off">
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="field">
+            <label for="discord">Discord（选填）</label>
+            <input id="discord" name="discord" maxlength="40" placeholder="name#0000 或邀请链接" autocomplete="off">
+          </div>
+          <div class="field">
+            <label for="age">年龄 <b>*</b></label>
+            <input id="age" name="age" type="number" min="14" max="70" required placeholder="16">
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="field">
+            <label for="hours">游戏时长 <b>*</b></label>
+            <select id="hours" name="hours" required>
+              <option value="">请选择</option>
+              <option value="0-100">100 小时以内</option>
+              <option value="100-500">100 – 500 小时</option>
+              <option value="500-1500">500 – 1500 小时</option>
+              <option value="1500+">1500 小时以上</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="availability">每周能投入 <b>*</b></label>
+            <select id="availability" name="availability" required>
+              <option value="">请选择</option>
+              <option value="1-2">1 – 2 个晚上</option>
+              <option value="3+">3 个晚上以上</option>
+              <option value="weekend">只有周末</option>
+              <option value="unstable">不固定，看排班</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="field">
+          <label>常用兵种（可多选）<b>*</b></label>
+          <div class="chips" id="roles">
+            <label class="chip"><input type="checkbox" name="roles" value="步兵"><span>步兵</span></label>
+            <label class="chip"><input type="checkbox" name="roles" value="队长"><span>队长</span></label>
+            <label class="chip"><input type="checkbox" name="roles" value="医疗"><span>医疗</span></label>
+            <label class="chip"><input type="checkbox" name="roles" value="火力支援"><span>火力支援</span></label>
+            <label class="chip"><input type="checkbox" name="roles" value="载具"><span>载具</span></label>
+            <label class="chip"><input type="checkbox" name="roles" value="侦察"><span>侦察</span></label>
+            <label class="chip"><input type="checkbox" name="roles" value="工程"><span>工程</span></label>
+            <label class="chip"><input type="checkbox" name="roles" value="后勤"><span>后勤</span></label>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="server">常玩的服务器 / 阵营（选填）</label>
+          <input id="server" name="server" maxlength="60" placeholder="例：国服 · 某服，东线">
+        </div>
+
+        <div class="field">
+          <label for="message">说两句：为什么想来，能保证什么 <b>*</b></label>
+          <textarea id="message" name="message" maxlength="800" required placeholder="别写「想变强」三个字就完事。说说你一般什么时间在线、打什么位置、能不能开麦。"></textarea>
+        </div>
+
+        <div class="field">
+          <label for="referrer">推荐人（选填）</label>
+          <input id="referrer" name="referrer" maxlength="24" placeholder="队内谁带你来的">
+        </div>
+
+        <label class="agree" style="justify-self:start">
+          <input type="checkbox" id="agree" name="agree" required>
+          <span>我已阅读并同意队内守则：不用外挂 / 不 TK 报复 / 听从指挥</span>
+        </label>
+
+        <!-- 蜜罐：机器人会填 -->
+        <div class="hp" aria-hidden="true">
+          <label>Website<input type="text" name="website" tabindex="-1" autocomplete="off"></label>
+        </div>
+
+        <div class="form__foot">
+          <button class="btn" type="submit" id="submitBtn">提交报名 <span class="arr">→</span></button>
+          <span class="form__note">提交后 48 小时内联系。<br>不会公开你的 QQ。</span>
+        </div>
+      </form>
+
+      <!-- 侧栏 -->
+      <aside>
+        <div class="frame" style="margin-bottom:18px">
+          <div class="mono" style="color:#C9A227;margin-bottom:14px">先确认三件事</div>
+          <ul class="req" style="margin:0">
+            <li style="border-color:rgba(232,223,199,.1)"><span class="no">01</span><span>有麦克风，<b>敢开麦</b></span></li>
+            <li style="border-color:rgba(232,223,199,.1)"><span class="no">02</span><span>每周至少 <b>2 次行动</b></span></li>
+            <li style="border-color:rgba(232,223,199,.1);padding-bottom:0"><span class="no">03</span><span><b>输得起</b>，不甩锅</span></li>
+          </ul>
+        </div>
+
+        <details class="frame" style="margin-bottom:12px">
+          <summary style="cursor:pointer;font-weight:700;font-size:14px">我枪法很菜，能来吗？</summary>
+          <p style="font-size:13px;color:rgba(232,223,199,.62);line-height:1.9;margin:12px 0 0">能。我们缺的是会报点、会等队友的人。枪法可以练，态度练不了。</p>
+        </details>
+        <details class="frame" style="margin-bottom:12px">
+          <summary style="cursor:pointer;font-weight:700;font-size:14px">一定要参加训练吗？</summary>
+          <p style="font-size:13px;color:rgba(232,223,199,.62);line-height:1.9;margin:12px 0 0">新兵期要。转正后每周两次行动是底线，来不了提前请假，没人会因为上班踢你。</p>
+        </details>
+        <details class="frame" style="margin-bottom:12px">
+          <summary style="cursor:pointer;font-weight:700;font-size:14px">用计算器算外挂吗？</summary>
+          <p style="font-size:13px;color:rgba(232,223,199,.62);line-height:1.9;margin:12px 0 0">不算。我们的工具只做「人看人算」：不读内存、不注入、不自动开炮。但比赛是否允许，以当值裁判为准。</p>
+        </details>
+        <details class="frame">
+          <summary style="cursor:pointer;font-weight:700;font-size:14px">多久有回复？</summary>
+          <p style="font-size:13px;color:rgba(232,223,199,.62);line-height:1.9;margin:12px 0 0">48 小时内。超过三天没动静，可能是表单没提交成功，重填一次或直接来语音频道找人。</p>
+        </details>
+      </aside>
+    </div>
+  </div>
+</main>
+
+<footer class="foot">
+  <div class="wrap foot__in">
+    <p>非官方粉丝组织，与 Offworld Industries、腾讯及《战术小队》官方无关。</p>
+    <p><a href="index.html">返回首页</a> · © 2026 集结点</p>
+  </div>
+</footer>
+
+<script src="assets/js/brand.js"></script>
+<script src="assets/js/main.js"></script>
+<script src="assets/js/join.js"></script>
+</body>
+</html>

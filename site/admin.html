@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>管理台 · 集结点 RALLY POINT</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#14150F">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/css/main.css">
+</head>
+<body>
+
+<header class="nav scrolled">
+  <div class="nav__in">
+    <a class="brand" href="index.html">
+      <svg viewBox="0 0 64 64" aria-hidden="true">
+        <path d="M32 5 59 32 32 59 5 32Z" fill="none" stroke="currentColor" stroke-width="2"/>
+        <path d="M32 17 47 32 32 47 17 32Z" fill="none" stroke="#C9A227" stroke-width="1.6"/>
+        <circle cx="32" cy="32" r="3.4" fill="#C6402C"/>
+      </svg>
+      <span>集结点<small>ADMIN</small></span>
+    </a>
+    <div class="nav__actions">
+      <a class="btn nav__cta" href="index.html">回站点</a>
+    </div>
+  </div>
+</header>
+
+<main class="admin">
+  <div class="wrap">
+
+    <!-- 登录 -->
+    <section id="login" class="login frame">
+      <div class="eyebrow">AUTH / 身份校验</div>
+      <h1 style="font-size:28px;margin:14px 0 8px">管理台</h1>
+      <p style="font-size:13px;color:rgba(232,223,199,.55);margin:0 0 22px;line-height:1.9">
+        输入管理令牌。令牌在服务器首次启动时生成，位于 <code style="color:#C9A227">data/admin-token.txt</code>。
+      </p>
+      <form id="loginForm" class="form">
+        <div class="field">
+          <label for="token">管理令牌</label>
+          <input id="token" type="password" autocomplete="current-password" placeholder="粘贴令牌" required>
+        </div>
+        <div id="loginMsg"></div>
+        <button class="btn" type="submit">验证并进入 <span class="arr">→</span></button>
+      </form>
+    </section>
+
+    <!-- 面板 -->
+    <section id="app" hidden>
+      <div class="admin__bar">
+        <h1>管理台 <span class="mono" style="font-size:10px;color:rgba(232,223,199,.4);letter-spacing:.2em">RP-OPS</span></h1>
+        <span class="pill done" id="connState">已连接</span>
+        <button class="icon-btn" id="refresh" title="刷新" aria-label="刷新">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 12a9 9 0 1 1-2.6-6.4"/><path d="M21 3v6h-6"/></svg>
+        </button>
+        <button class="btn btn--ghost" id="logout" style="min-height:40px;padding:0 16px;font-size:12px">退出</button>
+      </div>
+
+      <div class="stats-row" id="stats"></div>
+
+      <div class="tabs" role="tablist">
+        <button class="tab active" data-tab="apps" role="tab">报名审核 <b id="badgeApps"></b></button>
+        <button class="tab" data-tab="members" role="tab">队员名册</button>
+        <button class="tab" data-tab="ops" role="tab">行动排期</button>
+        <button class="tab" data-tab="export" role="tab">导出 / 备份</button>
+      </div>
+
+      <!-- 报名 -->
+      <section data-panel="apps">
+        <div style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px">
+          <select class="mini" id="filterStatus" style="min-height:38px">
+            <option value="">全部状态</option>
+            <option value="new">待审</option>
+            <option value="interview">面试中</option>
+            <option value="accepted">已通过</option>
+            <option value="rejected">未通过</option>
+          </select>
+          <input class="mini" id="filterQ" placeholder="搜呼号 / QQ" style="min-height:38px;min-width:200px;background:rgba(232,223,199,.04);border:1px solid rgba(232,223,199,.14);color:#E8DFC7;padding:0 10px">
+        </div>
+        <div class="table-wrap"><table class="data" id="appsTable">
+          <thead><tr>
+            <th>提交</th><th>呼号</th><th>联系</th><th>年龄/时长</th><th>兵种</th><th>介绍</th><th>状态</th><th>操作</th>
+          </tr></thead>
+          <tbody></tbody>
+        </table></div>
+        <div class="empty" id="appsEmpty" hidden>还没有报名。把 /join.html 发出去吧。</div>
+      </section>
+
+      <!-- 名册 -->
+      <section data-panel="members" hidden>
+        <form class="form" id="memberForm" style="display:grid;grid-template-columns:1.2fr 1fr 1fr 1fr auto;gap:10px;align-items:end;margin-bottom:16px">
+          <div class="field"><label>呼号</label><input name="callsign" required maxlength="24" placeholder="北风"></div>
+          <div class="field"><label>小队</label>
+            <select name="squad"><option>ALPHA</option><option>BRAVO</option><option>CHARLIE</option><option>DELTA</option><option>HQ</option><option>预备队</option></select>
+          </div>
+          <div class="field"><label>位置</label>
+            <select name="role"><option>步兵</option><option>队长</option><option>医疗</option><option>火力支援</option><option>载具</option><option>侦察</option><option>工程</option><option>后勤</option></select>
+          </div>
+          <div class="field"><label>状态</label>
+            <select name="status"><option value="active">现役</option><option value="trial">试用</option><option value="reserve">预备</option></select>
+          </div>
+          <button class="btn" type="submit" style="min-height:48px">添加</button>
+        </form>
+        <div class="table-wrap"><table class="data" id="membersTable">
+          <thead><tr><th>呼号</th><th>小队</th><th>位置</th><th>状态</th><th>入队</th><th>操作</th></tr></thead>
+          <tbody></tbody>
+        </table></div>
+        <div class="empty" id="membersEmpty" hidden>名册是空的。先添加队员，或用示例数据。</div>
+      </section>
+
+      <!-- 行动 -->
+      <section data-panel="ops" hidden>
+        <form class="form" id="opForm" style="display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr auto;gap:10px;align-items:end;margin-bottom:16px">
+          <div class="field"><label>行动名称</label><input name="title" required maxlength="60" placeholder="周六训练赛"></div>
+          <div class="field"><label>地图</label><input name="map" maxlength="30" placeholder="Gorodok"></div>
+          <div class="field"><label>模式</label><input name="mode" maxlength="30" placeholder="RAAS"></div>
+          <div class="field"><label>开始时间</label><input name="start_at" type="datetime-local" required></div>
+          <button class="btn" type="submit" style="min-height:48px">添加</button>
+        </form>
+        <div class="table-wrap"><table class="data" id="opsTable">
+          <thead><tr><th>时间</th><th>行动</th><th>地图/模式</th><th>状态</th><th>操作</th></tr></thead>
+          <tbody></tbody>
+        </table></div>
+        <div class="empty" id="opsEmpty" hidden>没有排期。加一场，首页会自动更新。</div>
+      </section>
+
+      <!-- 导出 -->
+      <section data-panel="export" hidden>
+        <div class="frame">
+          <h3 style="font-size:18px;margin-bottom:10px">导出</h3>
+          <p style="font-size:13px;color:rgba(232,223,199,.6);line-height:1.9;margin:0 0 20px">
+            导出 CSV 用 Excel 打开即可。建议每周备份一次整个 <code style="color:#C9A227">data\</code> 文件夹。
+          </p>
+          <div style="display:flex;gap:10px;flex-wrap:wrap">
+            <a class="btn" id="exportApps" href="#">导出报名 CSV</a>
+            <a class="btn btn--ghost" id="exportMembers" href="#">导出名册 CSV</a>
+            <button class="btn btn--ghost" id="seedDemo">写入示例数据</button>
+            <button class="btn btn--red" id="clearDemo">清空示例数据</button>
+          </div>
+          <div id="exportMsg" style="margin-top:16px"></div>
+        </div>
+      </section>
+    </section>
+  </div>
+</main>
+
+<script src="assets/js/brand.js"></script>
+<script src="assets/js/admin.js"></script>
+</body>
+</html>

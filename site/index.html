@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>{cn} {en} · SQUAD 战术小队战队｜招新</title>
+<meta name="description" content="集结点（RALLY POINT）是《战术小队 SQUAD》的半职业战队。九人制编成，四个作战小队，每周三场固定行动。招新中：能开麦、听得进指挥、输得起，就来。">
+<meta name="keywords" content="战术小队, SQUAD, 战队, 招新, 集结点, RALLY POINT, 丝瓜, 藤瓜, 硬核FPS">
+<meta name="theme-color" content="#14150F">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://ccz1442.github.io/rally-point/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="集结点 RALLY POINT">
+<meta property="og:title" content="集结点 RALLY POINT · SQUAD 战术小队战队">
+<meta property="og:description" content="散人集结，听令而行。九人制编成，四个作战小队，每周三场固定行动。招新中。">
+<meta property="og:image" content="assets/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="zh_CN">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="集结点 RALLY POINT · SQUAD 战术小队战队">
+<meta name="twitter:description" content="散人集结，听令而行。">
+<meta name="twitter:image" content="assets/img/og.png">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/img/icon-180.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="stylesheet" href="assets/css/main.css">
+<noscript><style>[data-reveal]{opacity:1!important;transform:none!important}</style></noscript>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  "name": "集结点 RALLY POINT",
+  "alternateName": "RALLY POINT",
+  "description": "《战术小队 SQUAD》半职业战队，九人制编成，招新中。",
+  "foundingDate": "2026-12",
+  "sport": "Squad",
+  "memberOf": { "@type": "Organization", "name": "SQUAD 玩家社区" }
+}
+</script>
+</head>
+<body>
+
+<!-- ============ 启动 ============ -->
+<div class="boot" id="boot" role="dialog" aria-label="进入站点">
+  <div class="boot__in">
+    <div class="boot__logo">
+      <svg viewBox="0 0 64 64" aria-hidden="true">
+        <path d="M32 5 59 32 32 59 5 32Z" fill="none" stroke="#C9A227" stroke-width="2"/>
+        <path d="M32 17 47 32 32 47 17 32Z" fill="none" stroke="#E8DFC7" stroke-width="1.6"/>
+        <circle cx="32" cy="32" r="3.4" fill="#C6402C"/>
+      </svg>
+      <div>
+        <b>集结点</b>
+        <i>RALLY POINT</i>
+      </div>
+    </div>
+    <div class="boot__log" id="bootLog"></div>
+    <div class="boot__bar"><i id="bootBar"></i></div>
+    <button class="btn" id="bootEnter" disabled>接入战术网络 <span class="arr">→</span></button>
+    <div class="boot__hint">建议开启声音 · 有无线电与炮火音效</div>
+  </div>
+</div>
+
+<div class="progress" aria-hidden="true"></div>
+
+<!-- ============ 导航 ============ -->
+<header class="nav">
+  <div class="nav__in">
+    <a class="brand" href="index.html" aria-label="集结点 首页">
+      <svg viewBox="0 0 64 64" aria-hidden="true">
+        <path d="M32 5 59 32 32 59 5 32Z" fill="none" stroke="currentColor" stroke-width="2"/>
+        <path d="M32 17 47 32 32 47 17 32Z" fill="none" stroke="#C9A227" stroke-width="1.6"/>
+        <circle cx="32" cy="32" r="3.4" fill="#C6402C"/>
+      </svg>
+      <span>集结点<small>RALLY POINT</small></span>
+    </a>
+    <nav class="nav__links" aria-label="主导航">
+      <a href="#stance">立场</a>
+      <a href="#roster">编制</a>
+      <a href="#ops">行动</a>
+      <a href="#recruit">招新</a>
+      <a href="#tools">工具</a>
+      <a href="#contact">联系</a>
+    </nav>
+    <div class="nav__actions">
+      <button class="icon-btn" id="sound" aria-pressed="true" title="静音" aria-label="音效开关">
+        <svg id="icoSoundOn" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M16.5 8.5a5 5 0 0 1 0 7"/><path d="M19 6a8 8 0 0 1 0 12"/></svg>
+        <svg id="icoSoundOff" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" style="display:none" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="m17 9 4 6M21 9l-4 6"/></svg>
+      </button>
+      <a class="btn nav__cta" href="join.html">申请加入</a>
+      <button class="icon-btn burger" id="burger" aria-label="菜单" aria-expanded="false" aria-controls="menu">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<div class="menu" id="menu" aria-hidden="true">
+  <div class="menu__in">
+    <a class="menu__link" href="#stance"><span>01</span>立场</a>
+    <a class="menu__link" href="#roster"><span>02</span>编制</a>
+    <a class="menu__link" href="#ops"><span>03</span>行动</a>
+    <a class="menu__link" href="#recruit"><span>04</span>招新</a>
+    <a class="menu__link" href="#tools"><span>05</span>工具</a>
+    <a class="menu__link" href="#contact"><span>06</span>联系</a>
+    <a class="btn" href="join.html" style="margin-top:26px;width:100%">填报名表 <span class="arr">→</span></a>
+    <div class="menu__foot mono">RP-2026 · 非官方粉丝组织</div>
+  </div>
+</div>
+
+<main id="top">
+
+  <!-- ============ 首屏 ============ -->
+  <section class="hero grain">
+    <canvas id="field" aria-hidden="true"></canvas>
+    <div class="hero__in">
+      <div class="hero__grid">
+        <div>
+          <div class="eyebrow">SQUAD · 战术小队 · 招新中</div>
+          <h1 class="hero__title" aria-label="集结点">
+            <span>集</span><span>结</span><span>点</span>
+          </h1>
+          <div class="hero__en">RALLY POINT</div>
+          <p class="hero__slogan">散人集结，<b>听令而行</b>。</p>
+          <p class="hero__desc">我们不收天才。我们收愿意开麦、愿意等队友、愿意在团灭之后说「再来一次」的人。</p>
+          <div class="hero__cta">
+            <a class="btn btn--primary" href="join.html">申请加入 <span class="arr">→</span></a>
+            <a class="btn btn--ghost" href="#roster">先看编制</a>
+          </div>
+        </div>
+        <aside class="hero__card">
+          <div class="dossier">
+            <dl>
+              <div class="row"><dt>档案编号</dt><dd>RP-2026-001</dd></div>
+              <div class="row"><dt>性质</dt><dd>半职业战队</dd></div>
+              <div class="row"><dt>平台</dt><dd>PC · Steam / 国服</dd></div>
+              <div class="row"><dt>行动时段</dt><dd>UTC+8 · 20:00</dd></div>
+              <div class="row"><dt>语言</dt><dd>中文</dd></div>
+              <div class="row"><dt>状态</dt><dd class="ok">● 招新中</dd></div>
+            </dl>
+          </div>
+        </aside>
+      </div>
+    </div>
+    <div class="hero__bar">
+      <div class="wrap" style="padding-inline:0">
+        <div class="hero__stats">
+          <div class="stat"><b data-count="39">39</b><i>SEATS</i><span>编制席位</span></div>
+          <div class="stat"><b data-count="12">12</b><i>ACTIVE</i><span>现役队员</span></div>
+          <div class="stat"><b data-count="3">3</b><i>OPS / WK</i><span>每周行动</span></div>
+          <div class="stat"><b>2026</b><i>SINCE</i><span>建队年份</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="scroll-cue">SCROLL</div>
+  </section>
+
+  <!-- ============ 01 立场 ============ -->
+  <section class="sec sec--paper" id="stance">
+    <div class="wrap">
+      <div class="stance__head">
+        <div>
+          <div class="eyebrow" data-reveal>01 / 立场</div>
+          <h2 class="title" data-reveal>我们不是在找枪法好的人，<br>是在找<em>能一起输的人</em>。</h2>
+          <p class="lede" data-reveal>战队的差距很少在枪法上，多在信息上。谁在报点、谁在等支援、谁在团灭之后先说「我的问题」——这些比 KD 更能决定一局。</p>
+        </div>
+        <blockquote class="stance__quote" data-reveal="left">
+          「两个人同时看见敌人，<br>比一个人枪法准有用得多。」
+          <footer class="mono" style="margin-top:14px;font-size:10px;letter-spacing:.18em;color:rgba(20,21,15,.45)">战队守则 · 第一条</footer>
+        </blockquote>
+      </div>
+
+      <div class="principles">
+        <article class="principle" data-reveal data-delay="0">
+          <div class="num">01</div>
+          <h3>开麦优先</h3>
+          <p>不说话的队员，在战场上等于没有出生。我们不要求声音好听，只要求你把看到的说出来。</p>
+        </article>
+        <article class="principle" data-reveal data-delay="90">
+          <div class="num">02</div>
+          <h3>令行禁止</h3>
+          <p>队长的命令可以是错的，但不能没人执行。错了复盘再改，不执行连改的机会都没有。</p>
+        </article>
+        <article class="principle" data-reveal data-delay="180">
+          <div class="num">03</div>
+          <h3>输得起</h3>
+          <p>团灭不甩锅，复盘不点名，下一局照打。我们要的是能一起打一百局的人，不是一局的神。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 02 编制 ============ -->
+  <section class="sec sec--dark grain" id="roster">
+    <div class="wrap">
+      <div class="roster__head">
+        <div>
+          <div class="eyebrow" data-reveal>02 / 编制</div>
+          <h2 class="title" data-reveal>四个小队，<em>三十九个席位</em>。</h2>
+        </div>
+        <p class="lede" data-reveal style="max-width:34ch;margin:0">按 SQUAD 九人制编成。新兵先入预备队，考核通过后补入作战小队。</p>
+      </div>
+
+      <div class="squads">
+        <article class="squad" data-code="A" data-reveal>
+          <div class="squad__top">
+            <div class="squad__badge"><span>A</span></div>
+            <div><h3>ALPHA · 突击</h3><div class="squad__role">INFANTRY</div></div>
+          </div>
+          <p>正面推进、清房、占点。全队的地基，也是最累的位置。</p>
+          <div class="squad__bar"><i style="right:22%"></i></div>
+          <div class="squad__meta"><span>已编 <b>7 / 9</b></span><span>缺 2 人</span></div>
+        </article>
+
+        <article class="squad" data-code="B" data-reveal data-delay="80">
+          <div class="squad__top">
+            <div class="squad__badge"><span>B</span></div>
+            <div><h3>BRAVO · 火力</h3><div class="squad__role">FIRE SUPPORT</div></div>
+          </div>
+          <p>迫击炮、重机枪、反载具。别人打不到的地方，归我们管。</p>
+          <div class="squad__bar warn"><i style="right:44%"></i></div>
+          <div class="squad__meta"><span>已编 <b>5 / 9</b></span><span>缺 4 人</span></div>
+        </article>
+
+        <article class="squad" data-code="C" data-reveal data-delay="160">
+          <div class="squad__top">
+            <div class="squad__badge"><span>C</span></div>
+            <div><h3>CHARLIE · 机动</h3><div class="squad__role">VEHICLE</div></div>
+          </div>
+          <p>载具运输、侧翼穿插、补给线。会开车不难，难的是把一队人活着送到。</p>
+          <div class="squad__bar"><i style="right:33%"></i></div>
+          <div class="squad__meta"><span>已编 <b>6 / 9</b></span><span>缺 3 人</span></div>
+        </article>
+
+        <article class="squad" data-code="D" data-reveal data-delay="240">
+          <div class="squad__top">
+            <div class="squad__badge"><span>D</span></div>
+            <div><h3>DELTA · 侦察</h3><div class="squad__role">RECON</div></div>
+          </div>
+          <p>前出、标点、切断补给。整局最安静，也最容易被骂「怎么不报点」。</p>
+          <div class="squad__bar warn"><i style="right:55%"></i></div>
+          <div class="squad__meta"><span>已编 <b>4 / 9</b></span><span>缺 5 人</span></div>
+        </article>
+
+        <article class="squad squad--cmd" data-reveal>
+          <div>
+            <div class="squad__top">
+              <div class="squad__badge"><span>H</span></div>
+              <div><h3>指挥组 · 队部</h3><div class="squad__role">COMMAND</div></div>
+            </div>
+            <p>队长、副队长、战术参谋各一人。负责排期、复盘、对外比赛和吵架之后的收场。</p>
+          </div>
+          <div>
+            <div class="squad__bar"><i style="right:0"></i></div>
+            <div class="squad__meta"><span>已编 <b>3 / 3</b></span><span>满员</span></div>
+            <div style="margin-top:18px;font-size:12px;color:rgba(232,223,199,.5)">新兵考核由队部与对应小队长共同签字。</div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 03 行动 ============ -->
+  <section class="sec sec--paper" id="ops">
+    <div class="wrap">
+      <div class="roster__head">
+        <div>
+          <div class="eyebrow" data-reveal>03 / 行动</div>
+          <h2 class="title" data-reveal>每周三场，<em>不打卡，但要请假</em>。</h2>
+        </div>
+        <a class="btn btn--ghost" href="join.html" data-reveal>报名下一场 <span class="arr">→</span></a>
+      </div>
+
+      <div class="ops__grid">
+        <div data-ops class="op-list">
+          <a class="op" href="join.html">
+            <div class="op__date"><b>周五</b><span>20:00</span></div>
+            <div><h4>新兵训练夜</h4><p>基础战术 · 报点 · 集结点与兵站</p></div>
+            <span class="op__tag live">报名中</span>
+          </a>
+          <a class="op" href="join.html">
+            <div class="op__date"><b>周六</b><span>20:30</span></div>
+            <div><h4>战队训练赛</h4><p>约战 / 内战 · 指挥官频道全开</p></div>
+            <span class="op__tag live">报名中</span>
+          </a>
+          <a class="op" href="join.html">
+            <div class="op__date"><b>周日</b><span>20:00</span></div>
+            <div><h4>散人夜</h4><p>不考核 · 带新人 · 随便打打</p></div>
+            <span class="op__tag live">报名中</span>
+          </a>
+        </div>
+
+        <div class="frame" data-reveal="scale">
+          <div class="mono" style="color:rgba(20,21,15,.45);margin-bottom:16px">STANDING SCHEDULE / 固定排期</div>
+          <table class="schedule">
+            <thead><tr><th>时段</th><th>内容</th><th>要求</th></tr></thead>
+            <tbody>
+              <tr><td><b>周五</b> 20:00</td><td><span class="dot"></span>新兵训练</td><td>预备队必到</td></tr>
+              <tr><td><b>周六</b> 20:30</td><td><span class="dot"></span>战队训练赛</td><td>正式队员</td></tr>
+              <tr><td><b>周日</b> 20:00</td><td><span class="dot"></span>散人夜</td><td>所有人</td></tr>
+              <tr><td>每月末</td><td><span class="dot" style="background:#C6402C"></span>复盘会</td><td>队部主持</td></tr>
+            </tbody>
+          </table>
+          <p style="font-size:12px;color:rgba(20,21,15,.55);margin:18px 0 0;line-height:1.9">行动前 15 分钟在语音频道集合。来不了提前在群里说一声，没人会因为你上班而踢你。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 04 招新 ============ -->
+  <section class="sec sec--dark grain" id="recruit">
+    <div class="wrap">
+      <div class="recruit">
+        <div>
+          <div class="eyebrow" data-reveal>04 / 招新</div>
+          <h2 class="title" data-reveal>门槛不高，<em>但别糊弄</em>。</h2>
+          <p class="lede" data-reveal>我们要的是能长期一起打的人。技术可以教，态度教不了。</p>
+          <ul class="req">
+            <li data-reveal><span class="no">01</span><span><b>能开麦。</b>有麦克风，敢说话，不要求声音好听。</span></li>
+            <li data-reveal><span class="no">02</span><span><b>每周至少 2 次行动。</b>学生、上班族都行，提前请假就行。</span></li>
+            <li data-reveal><span class="no">03</span><span><b>16 岁以上，情绪稳定。</b>输了不骂街，赢了不嘲讽。</span></li>
+            <li data-reveal><span class="no">04</span><span><b>听得进指挥，也敢报点。</b>只会闷头冲的，去散人服更合适。</span></li>
+            <li data-reveal><span class="no">05</span><span><b>不用外挂、不用宏、不卡 bug。</b>发现一次直接清退，不解释。</span></li>
+            <li data-reveal><span class="no">06</span><span><b>有 SQUAD 基础更好。</b>没有也可以教，前提是你肯学。</span></li>
+          </ul>
+        </div>
+
+        <div>
+          <div class="steps" data-reveal="left">
+            <div class="step"><h4>提交报名表</h4><p>两分钟填完。呼号、常用兵种、在线时段，越具体越好。</p></div>
+            <div class="step"><h4>48 小时内联系</h4><p>队长会通过 QQ 或 Discord 加你，约一次语音。</p></div>
+            <div class="step"><h4>语音面试 15 分钟</h4><p>不考枪法，聊三件事：你为什么来、能投入多少时间、能不能接受被指挥。</p></div>
+            <div class="step"><h4>新兵考核 2 周</h4><p>跟着打两次训练、一次散人夜。看的是出勤和沟通，不是 KD。</p></div>
+            <div class="step"><h4>入队</h4><p>分配小队、发队内呼号、进正式群。从下一场行动开始算现役。</p></div>
+          </div>
+          <a class="btn btn--primary" href="join.html" style="margin-top:30px;width:100%">填报名表 <span class="arr">→</span></a>
+          <p style="font-size:11px;color:rgba(232,223,199,.4);margin-top:14px;line-height:1.8">提交即表示同意队内守则。我们不收集身份证、手机号等敏感信息。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 05 工具 ============ -->
+  <section class="sec sec--olive grain" id="tools">
+    <div class="wrap">
+      <div class="tool">
+        <div>
+          <div class="eyebrow" data-reveal>05 / 工具</div>
+          <h2 class="title" data-reveal>自家工具，<em>不当外挂</em>。</h2>
+          <h3 data-reveal>FUZISO · 迫击炮计算器</h3>
+          <p data-reveal>地图上点一下，直接出距离、方位、仰角。1004 米实测，落点误差 10 米以内。只做「人看人算」的辅助——不读内存、不注入、不自动开炮。</p>
+          <div class="tool__meta" data-reveal>
+            <div>实测距离<b>1004 m</b></div>
+            <div>落点误差<b>&lt; 10 m</b></div>
+            <div>射表<b>5 种</b></div>
+          </div>
+          <a class="btn" href="tools/mortar.html">打开计算器 <span class="arr">→</span></a>
+          <div class="note">工具只负责算，扣扳机的还是人。使用前请确认所在服务器规则允许；正式比赛以裁判判定为准。</div>
+        </div>
+
+        <div class="tool__diagram" data-reveal="scale" aria-hidden="true">
+          <svg viewBox="0 0 520 380" role="img">
+            <defs>
+              <pattern id="g" width="26" height="26" patternUnits="userSpaceOnUse">
+                <path d="M26 0H0V26" fill="none" stroke="rgba(232,223,199,.09)" stroke-width="1"/>
+              </pattern>
+            </defs>
+            <rect width="520" height="380" fill="#14150F"/>
+            <rect width="520" height="380" fill="url(#g)"/>
+            <path d="M-10 300 C 80 280, 140 320, 220 286 S 380 250, 530 268" fill="none" stroke="rgba(185,168,124,.18)" stroke-width="1"/>
+            <path d="M-10 330 C 90 310, 150 350, 230 316 S 390 280, 530 298" fill="none" stroke="rgba(185,168,124,.12)" stroke-width="1"/>
+            <path d="M-10 270 C 90 250, 150 290, 230 256 S 390 220, 530 238" fill="none" stroke="rgba(185,168,124,.12)" stroke-width="1"/>
+            <!-- 射程圈 -->
+            <circle cx="150" cy="250" r="150" fill="none" stroke="rgba(198,64,44,.28)" stroke-dasharray="5 7"/>
+            <circle cx="150" cy="250" r="96" fill="none" stroke="rgba(143,179,90,.22)" stroke-dasharray="3 6"/>
+            <!-- 炮位 -->
+            <g transform="translate(150 250)">
+              <circle r="12" fill="none" stroke="#C9A227" stroke-width="2"/>
+              <circle r="4" fill="#C9A227"/>
+              <text x="20" y="4" fill="#C9A227" font-family="Consolas,monospace" font-size="12">MORTAR</text>
+            </g>
+            <!-- 目标 -->
+            <g transform="translate(410 120)">
+              <path d="M0 -12 12 0 0 12 -12 0Z" fill="none" stroke="#C6402C" stroke-width="2"/>
+              <circle r="3" fill="#C6402C"/>
+              <text x="18" y="4" fill="#C6402C" font-family="Consolas,monospace" font-size="12">TGT</text>
+            </g>
+            <!-- 弹道 -->
+            <path d="M150 250 Q 300 20 410 120" fill="none" stroke="rgba(232,223,199,.5)" stroke-dasharray="4 6" stroke-width="1.5"/>
+            <!-- 测距线 -->
+            <path d="M150 250 L 410 120" fill="none" stroke="rgba(232,223,199,.22)" stroke-width="1"/>
+            <text x="268" y="170" fill="#E8DFC7" font-family="Consolas,monospace" font-size="13">1004 m</text>
+            <text x="268" y="188" fill="rgba(232,223,199,.55)" font-family="Consolas,monospace" font-size="11">AZ 063° · EL 1247 mil</text>
+            <!-- 刻度 -->
+            <g stroke="rgba(232,223,199,.35)" font-family="Consolas,monospace" font-size="9" fill="rgba(232,223,199,.45)">
+              <path d="M40 350h440" stroke-width="1"/>
+              <path d="M40 346v8M150 346v8M260 346v8M370 346v8M480 346v8"/>
+              <text x="36" y="370">0</text><text x="142" y="370">300</text><text x="252" y="370">600</text><text x="362" y="370">900</text><text x="468" y="370">1200m</text>
+            </g>
+          </svg>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 06 语录 ============ -->
+  <section class="sec sec--paper" id="quotes">
+    <div class="wrap">
+      <div class="eyebrow" data-reveal>06 / 语录</div>
+      <h2 class="title" data-reveal>教官说。</h2>
+      <div class="quotes" data-quotes>
+        <figure class="quote"><p>你补的是子弹吗？你吸的是队友的血。</p><cite>东江堂主 · 弹药课</cite></figure>
+        <figure class="quote"><p>两个人同时看见敌人，比一个人枪法准有用得多。</p><cite>战队守则 · 第一条</cite></figure>
+        <figure class="quote"><p>阵亡不可怕，可怕的是复活了还不知道该去哪儿。</p><cite>东江堂主 · 集结点</cite></figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 07 联系 ============ -->
+  <section class="sec sec--dark grain" id="contact">
+    <div class="wrap">
+      <div class="contact">
+        <div>
+          <div class="eyebrow" data-reveal>07 / 联系</div>
+          <h2 class="title" data-reveal>下一次集结，<em>算你一个</em>。</h2>
+          <p class="lede" data-reveal>报名表是唯一入口。填完 48 小时内会有人联系你——没收到就再填一次，可能是漏了。</p>
+          <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:30px" data-reveal>
+            <a class="btn btn--primary" href="join.html">填报名表 <span class="arr">→</span></a>
+            <a class="btn btn--ghost" href="tools/mortar.html">先玩玩工具</a>
+          </div>
+        </div>
+        <div class="contact__card" data-reveal="left">
+          <h3>通道</h3>
+          <p>建队初期，以下通道逐步开放。</p>
+          <div class="contact__links">
+            <a class="contact__link" href="join.html">在线报名表 <span>OPEN</span></a>
+            <a class="contact__link" data-link="qqGroup" href="#">QQ 群 <span>GROUP</span></a>
+            <div class="contact__link off" data-fallback="qqGroup">QQ 群 <span>TBA</span></div>
+            <a class="contact__link" data-link="discord" href="#">Discord <span>VOICE</span></a>
+            <div class="contact__link off" data-fallback="discord">Discord <span>TBA</span></div>
+            <a class="contact__link" data-link="bilibili" href="#">B 站 · 战术讲解 <span>VIDEO</span></a>
+            <a class="contact__link" data-link="douyin" href="#">抖音 <span>VIDEO</span></a>
+            <a class="contact__link" data-link="email" href="#">邮箱 <span>MAIL</span></a>
+            <a class="contact__link" href="admin.html">队内管理入口 <span>AUTH</span></a>
+          </div>
+          <p style="margin:20px 0 0;font-size:12px;color:rgba(232,223,199,.45)">行动时段：周五 / 周六 / 周日 20:00–23:00（UTC+8）</p>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- ============ 页脚 ============ -->
+<footer class="foot">
+  <div class="wrap foot__in">
+    <div>
+      <div class="foot__badge">
+        <svg width="18" height="18" viewBox="0 0 64 64" aria-hidden="true"><path d="M32 5 59 32 32 59 5 32Z" fill="none" stroke="#C9A227" stroke-width="3"/><circle cx="32" cy="32" r="4" fill="#C6402C"/></svg>
+        <span>集结点 · RALLY POINT · RP-2026</span>
+      </div>
+      <p style="margin-top:12px">非官方粉丝组织，与 Offworld Industries、腾讯及《战术小队》官方无关。<br>本站不使用游戏素材，所有图形与音效均为原创生成。</p>
+    </div>
+    <p style="text-align:right">
+      <a href="join.html">招新</a> · <a href="tools/mortar.html">工具</a> · <a href="admin.html">管理</a><br>
+      © 2026 集结点 · v1.0
+    </p>
+  </div>
+</footer>
+
+<script src="assets/js/brand.js"></script>
+<script src="assets/js/main.js"></script>
+</body>
+</html>
