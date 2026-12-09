@@ -12,7 +12,7 @@ window.BRAND = {
   weeklyOps: 3,
   founded: "2026.12",
   /* 联系方式：没有就留空字符串，前端会自动隐藏那一项 */
-  qqGroup: "",        // 例如 "123456789"
+  qqGroup: "1137268316",
   discord: "",        // 例如 "https://discord.gg/xxxx"
   bilibili: "",       // 例如 "https://space.bilibili.com/123"
   douyin: "",         // 例如 "https://www.douyin.com/user/xxx"

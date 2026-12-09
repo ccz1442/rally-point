@@ -34,6 +34,34 @@
       const k = el.getAttribute("data-fallback");
       el.hidden = !!B[k];
     });
+    // QQ 群：点一下复制群号
+    $$("[data-copy-qq]").forEach((el) => {
+      const v = B.qqGroup;
+      if (!v) { el.hidden = true; return; }
+      el.hidden = false;
+      const label = el.querySelector("[data-qq-label]");
+      const hint = el.querySelector("[data-qq-hint]");
+      if (label) label.textContent = "QQ 群 · " + v;
+      el.addEventListener("click", async () => {
+        let ok = true;
+        try { await navigator.clipboard.writeText(v); }
+        catch (e) {
+          try {
+            const ta = document.createElement("textarea");
+            ta.value = v; ta.style.position = "fixed"; ta.style.opacity = "0";
+            document.body.appendChild(ta); ta.select();
+            ok = document.execCommand("copy"); ta.remove();
+          } catch (e2) { ok = false; }
+        }
+        if (hint) {
+          const old = hint.textContent;
+          hint.textContent = ok ? "已复制 ✓" : "手动复制：" + v;
+          setTimeout(() => { hint.textContent = old; }, 2200);
+        }
+        Sfx.play("ui-confirm", 0.4);
+      });
+    });
+    $$("[data-qq-note]").forEach((el) => { el.hidden = !B.qqGroup; });
     $$("[data-quotes]").forEach((box) => {
       if (!Array.isArray(B.quotes)) return;
       box.innerHTML = B.quotes.map((q) => `

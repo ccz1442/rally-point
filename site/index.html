@@ -44,6 +44,7 @@
 <!-- ============ 启动 ============ -->
 <div class="boot" id="boot" role="dialog" aria-label="进入站点">
   <div class="boot__in">
+    <div class="boot__tag"><span>RP-2026</span><span>SECURE CHANNEL</span></div>
     <div class="boot__logo">
       <svg viewBox="0 0 64 64" aria-hidden="true">
         <path d="M32 5 59 32 32 59 5 32Z" fill="none" stroke="#C9A227" stroke-width="2"/>
@@ -335,7 +336,7 @@
             <div class="step"><h4>入队</h4><p>分配小队、发队内呼号、进正式群。从下一场行动开始算现役。</p></div>
           </div>
           <a class="btn btn--primary" href="join.html" style="margin-top:30px;width:100%">填报名表 <span class="arr">→</span></a>
-          <p style="font-size:11px;color:rgba(232,223,199,.4);margin-top:14px;line-height:1.8">提交即表示同意队内守则。我们不收集身份证、手机号等敏感信息。</p>
+          <p style="font-size:11px;color:rgba(232,223,199,.4);margin-top:14px;line-height:1.8">提交即表示同意队内守则。我们不收集身份证、手机号等敏感信息。<br>也可以先加 QQ 群 <b data-brand="qqGroup" style="color:#C9A227"></b> 看看。</p>
         </div>
       </div>
     </div>
@@ -435,7 +436,9 @@
           <p>建队初期，以下通道逐步开放。</p>
           <div class="contact__links">
             <a class="contact__link" href="join.html">在线报名表 <span>OPEN</span></a>
-            <a class="contact__link" data-link="qqGroup" href="#">QQ 群 <span>GROUP</span></a>
+            <button class="contact__link" type="button" data-copy-qq hidden>
+              <span data-qq-label>QQ 群</span><span data-qq-hint>点击复制</span>
+            </button>
             <div class="contact__link off" data-fallback="qqGroup">QQ 群 <span>TBA</span></div>
             <a class="contact__link" data-link="discord" href="#">Discord <span>VOICE</span></a>
             <div class="contact__link off" data-fallback="discord">Discord <span>TBA</span></div>
@@ -445,6 +448,7 @@
             <a class="contact__link" href="admin.html">队内管理入口 <span>AUTH</span></a>
           </div>
           <p style="margin:20px 0 0;font-size:12px;color:rgba(232,223,199,.45)">行动时段：周五 / 周六 / 周日 20:00–23:00（UTC+8）</p>
+          <p data-qq-note hidden style="margin:10px 0 0;font-size:12px;color:rgba(232,223,199,.55)">电脑端在 QQ 里搜索群号 <b data-brand="qqGroup" style="color:#C9A227"></b> 加入。</p>
         </div>
       </div>
     </div>
