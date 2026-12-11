@@ -996,3 +996,17 @@ details.frame[open] summary::after { content: "−"; }
 @media (max-width: 980px) {
   .join-grid { grid-template-columns: minmax(0, 1fr); }
 }
+
+/* 工具区：操作守则入口（第二个工具卡片） */
+.tool--manual {
+  margin-top: clamp(28px, 4vw, 48px);
+  padding-top: clamp(24px, 3vw, 36px);
+  border-top: 1px solid var(--line);
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: start;
+}
+.tool--manual h3 { font-size: clamp(20px, 2.4vw, 28px); margin-top: 6px; }
+.tool--manual p { max-width: 56ch; }
+@media (max-width: 760px) {
+  .tool--manual { grid-template-columns: minmax(0, 1fr); }
+}
